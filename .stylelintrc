@@ -1,1 +1,20 @@
 extends: "stylelint-config-standard-scss"
+rules:
+  # Tailwind v4 uses @theme, @utility, @variant — not standard CSS/SCSS at-rules.
+  scss/at-rule-no-unknown:
+    - true
+    - ignoreAtRules:
+        - theme
+        - utility
+        - variant
+        - layer
+        - apply
+        - config
+        - source
+        - plugin
+  # oklch() values in Tailwind themes use decimal fractions (0–1) and bare-zero
+  # hue angles by convention; enforcing % / deg notation breaks shadcn/ui output.
+  lightness-notation: null
+  hue-degree-notation: null
+  # Tailwind's CSS variable blocks have no blank-line separators by design.
+  custom-property-empty-line-before: null

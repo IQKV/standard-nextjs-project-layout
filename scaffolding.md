@@ -73,22 +73,22 @@ git rm scaffolding.md
 This template currently ships repository tooling only. The follow-up step adds
 the application itself; the layout mirrors [README.md](README.md#project-structure).
 
-- [ ] `tsconfig.json` — strict mode, `@/*` path alias
-- [ ] `eslint.config.mjs` — flat config extending `eslint-config-next`
-- [ ] `next.config.ts` — `output: "standalone"`
-- [ ] `postcss.config.mjs` — `@tailwindcss/postcss`
-- [ ] `drizzle.config.ts` — schema and migrations paths
-- [ ] `.env.example` — `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `RESEND_*`
-- [ ] `app/layout.tsx`, `app/page.tsx`, `app/globals.css`
-- [ ] `app/api/auth/[...all]/route.ts` — Better Auth handler
-- [ ] `middleware.ts` — session enforcement and security headers
-- [ ] `lib/env.ts` — Zod-validated environment
-- [ ] `lib/db/index.ts`, `lib/db/schema.ts`, `lib/db/seed.ts`
-- [ ] `lib/auth.ts`, `lib/auth-client.ts`
-- [ ] `lib/email.ts` — Resend client
-- [ ] `components/ui/*` — shadcn/ui components, including the Sonner `Toaster`
-- [ ] `Dockerfile` and `compose.yaml` — standalone multi-stage build + migrate
-- [ ] `vitest.config.ts` and a first test
+- [x] `tsconfig.json` — strict mode, `@/*` path alias
+- [x] `eslint.config.mjs` — flat config extending `eslint-config-next`
+- [x] `next.config.ts` — `output: "standalone"`
+- [x] `postcss.config.mjs` — `@tailwindcss/postcss`
+- [x] `drizzle.config.ts` — schema and migrations paths
+- [x] `.env.example` — `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `RESEND_*`
+- [x] `app/layout.tsx`, `app/page.tsx`, `app/globals.css`
+- [x] `app/api/auth/[...all]/route.ts` — Better Auth handler
+- [x] `middleware.ts` — session enforcement and security headers
+- [x] `lib/env.ts` — Zod-validated environment
+- [x] `lib/db/index.ts`, `lib/db/schema.ts`, `lib/db/seed.ts`
+- [x] `lib/auth.ts`, `lib/auth-client.ts`
+- [x] `lib/email.ts` — Resend client
+- [x] `components/ui/*` — shadcn/ui components, including the Sonner `Toaster`
+- [x] `Dockerfile` and `compose.yaml` — standalone multi-stage build + migrate
+- [x] `vitest.config.ts` and a first test
 
 ---
 
