@@ -1,0 +1,55 @@
+######################
+# Dependencies
+######################
+node_modules/
+package-lock.json
+
+######################
+# Build output
+######################
+dist/
+build/
+.output/
+
+######################
+# Caches
+######################
+.cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.pnpm-store/
+.npm/
+
+######################
+# Environment
+######################
+.env
+.env.*
+!.env.example
+
+######################
+# Logs
+######################
+*.log*
+pnpm-debug.log*
+
+######################
+# Coverage
+######################
+coverage/
+
+######################
+# IDE / OS
+######################
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+classes/
+out/
+
+######################
+# Kiro
+######################
+.kiro
