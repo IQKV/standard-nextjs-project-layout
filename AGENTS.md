@@ -93,11 +93,13 @@ Follow the PR template. Keep the body current — it is the durable record maint
 Run these before presenting a result:
 
 ```bash
-pnpm formatter:check   # formatting
-pnpm lint              # stylelint
+pnpm formatter:check   # formatting (oxfmt)
+pnpm lint              # ESLint + Oxlint + Stylelint
+pnpm type-check        # tsc --noEmit
+pnpm test              # Vitest
 ```
 
-Add project-specific commands (type-check, test, build) to this list when the project defines them.
+Add project-specific commands (build, integration tests) to this list when the project defines them.
 
 ## Evaluation
 

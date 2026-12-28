@@ -1,223 +1,192 @@
-# Project Name
+# Next.js Project Layout
 
-> **One-line value proposition** - What problem does this solve and who is it for?
+GitHub template for bootstrapping modern full-stack Next.js applications on the iQ Key Value platform. Provides a standardized App Router layout with PostgreSQL and Drizzle ORM, Better Auth, Tailwind CSS v4, shadcn/ui, and a multi-stage Docker build — all quality tooling pre-wired, with no Vercel lock-in.
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/user/repo)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://makeapullrequest.com)
+[![License](https://img.shields.io/github/license/IQKV/standard-nextjs-project-layout?style=flat-square)](LICENSE)
 
----
+## About
 
-## What Is This?
+This template gives you a production-ready starting point:
 
-Brief origin story or context. Explain what this project is in 2-3 sentences:
+- **Next.js 16 App Router** — React Server Components, Server Actions and route handlers, built with Turbopack
+- **React 19 + TypeScript 6** — strict types and the `@/*` path alias
+- **PostgreSQL + Drizzle ORM** — typed schema in `lib/db/schema.ts`, versioned migrations via `drizzle-kit`, and a pooled `postgres` client
+- **Better Auth** — email/password sessions behind a single catch-all route handler and enforced in middleware
+- **Zod** — schemas validated at every trust boundary (forms, Server Actions, route handlers)
+- **Tailwind CSS v4** — CSS-first configuration via `@tailwindcss/postcss`; no `tailwind.config`
+- **shadcn/ui** — Radix primitives with Lucide icons and Sonner toasts, generated into `components/ui`
+- **Resend** — transactional email client preinstalled
+- **Docker** — multi-stage build producing a standalone image, with `drizzle-kit migrate` on boot
+- **Vendor neutral** — runs on any container host; Vercel is optional, never required
+- **Quality tools** — ESLint, Oxlint, Stylelint, Oxfmt, Vitest, Husky git hooks, commitlint, and release-it
+- **CI** — GitHub Actions build/lint/test, commit-message and PR-title checks, and Dependabot
 
-- **Purpose**: What it does (not how it works)
-- **Key Benefit**: Why someone should care
-- **Status**: Production-ready, experimental, or in development
-- **Use Case**: When to use this
+## Template Usage
 
-**Think of it as**: A simple analogy that makes it instantly clear.
+1. Click **[Use this template](https://github.com/IQKV/standard-nextjs-project-layout/generate)** to create your repository
+2. Run through [scaffolding.md](scaffolding.md) to replace the `standard-nextjs-project-layout` / `@iqkv/standard-nextjs-project-layout` tokens
+3. Update `package.json` — `name`, `description`, and `repository`
+4. Rewrite this `README.md` — use [README.template.md](README.template.md) as the target structure
+5. Delete `scaffolding.md` when you are done
 
----
+## Documentation
 
-## ⚡ Quick Start
+- [API Documentation](./docs/api/README.md)
+- [Architecture Overview](./docs/architecture/README.md)
+- [Deployment Guide](./docs/deployment/README.md)
+- [Contributing Guidelines](.github/CONTRIBUTING.md)
 
-### Prerequisites
+## Tech Stack
 
-- Node.js 18+ / Python 3.9+ / Java 17+ (adjust as needed)
-- pnpm 8+ (required for Node.js projects)
-- Docker (optional)
-- Any other required tools
+- Next.js 16 (App Router, Turbopack) + React 19 + TypeScript 6
+- PostgreSQL with Drizzle ORM (`drizzle-orm`, `drizzle-kit`, `postgres`)
+- Better Auth for authentication and Zod for validation
+- Tailwind CSS v4 + shadcn/ui (Radix, Lucide, Sonner)
+- Resend for transactional email
+- Docker / Docker Compose
+- ESLint, Oxlint, Stylelint, Oxfmt, Vitest
 
-### Installation
+## Prerequisites
+
+- Node.js >= 24 & pnpm 10
+- PostgreSQL 16+ (or Docker Compose)
+- Docker & Docker Compose (for the container workflow)
+
+## Quick Start
 
 ```bash
-# Clone the repository
-git clone https://github.com/user/repo.git
-cd repo
+# Clone the repository (or create one from the template)
+git clone https://github.com/IQKV/standard-nextjs-project-layout.git my-app
+cd my-app
 
-# Install dependencies
+# Install dependencies and git hooks
 pnpm install
-# or: pip install -r requirements.txt
-# or: mvn clean install
 
-# Configure environment
+# Copy environment variables
 cp .env.example .env
-# Edit .env with your settings
+# Edit .env — set DATABASE_URL and BETTER_AUTH_SECRET
 
-# Run the project
-pnpm start
-# or: python main.py
-# or: java -jar target/app.jar
-```
+# Apply database migrations
+pnpm db:migrate
 
-### Docker Quick Start (Optional)
-
-```bash
-docker-compose up -d
-```
-
----
-
-## 📖 Usage
-
-### Basic Example
-
-```javascript
-// Show the simplest possible usage
-const result = doSomething();
-console.log(result);
-```
-
-### Common Use Cases
-
-| Scenario      | Command/Code        | When to Use                   |
-| ------------- | ------------------- | ----------------------------- |
-| Basic usage   | `pnpm run basic`    | Getting started, simple tasks |
-| Advanced mode | `pnpm run advanced` | Complex workflows, production |
-| Testing       | `pnpm test`         | Validation, CI/CD             |
-
----
-
-## ️Architecture
-
-Brief overview of how it works:
-
-```
-┌─────────────┐      ┌─────────────┐      ┌─────────────┐
-│   Input     │─────▶│  Processing │─────▶│   Output    │
-└─────────────┘      └─────────────┘      └─────────────┘
-```
-
-Key components:
-
-- **Component A**: What it does
-- **Component B**: What it does
-- **Component C**: What it does
-
----
-
-## Configuration
-
-### Environment Variables
-
-```bash
-# Required
-API_KEY=your_api_key_here
-DATABASE_URL=postgresql://localhost:5432/db
-
-# Optional
-LOG_LEVEL=info
-CACHE_ENABLED=true
-```
-
-### Configuration File
-
-```yaml
-# config.yml
-server:
-  port: 8080
-  host: localhost
-features:
-  feature_a: enabled
-  feature_b: disabled
-```
-
----
-
-## Development
-
-### Setup Development Environment
-
-```bash
-# Install dev dependencies
-pnpm install -D
-
-# Run in development mode
+# Run the app
 pnpm dev
-
-# Run tests
-pnpm test
-
-# Run linter
-pnpm lint
+# → http://localhost:3000
 ```
 
-### Project Structure
+## Environment Variables
+
+| Variable             | Default                 | Description                          |
+| -------------------- | ----------------------- | ------------------------------------ |
+| `DATABASE_URL`       | (required)              | PostgreSQL connection string         |
+| `BETTER_AUTH_SECRET` | (required)              | Signing secret for auth sessions     |
+| `BETTER_AUTH_URL`    | `http://localhost:3000` | Public base URL of the app           |
+| `RESEND_API_KEY`     | (required)              | Resend API key (transactional email) |
+| `RESEND_FROM`        | `noreply@example.com`   | Default sender address               |
+
+> Copy `.env.example` to `.env` and fill in values per environment.
+
+## Commands
+
+```bash
+# Development
+pnpm dev              # Turbopack dev server
+pnpm build            # Production build
+pnpm start            # Serve the production build
+
+# Database
+pnpm db:generate      # Generate migrations from the schema
+pnpm db:migrate       # Apply migrations
+pnpm db:push          # Push the schema directly (dev only)
+pnpm db:seed          # Seed the database
+pnpm db:studio        # Open Drizzle Studio
+
+# Quality
+pnpm lint             # ESLint + Oxlint + Stylelint
+pnpm type-check       # tsc --noEmit
+pnpm test             # Vitest
+pnpm formatter:check  # Oxfmt check
+```
+
+## Docker
+
+```bash
+# Build image (multi-stage, standalone output)
+docker build -t iqkv/standard-nextjs-project-layout:latest .
+
+# Run the full stack (app + PostgreSQL)
+docker compose up --build
+```
+
+The runtime image applies migrations with `drizzle-kit migrate` before `next start`, so the schema is current on boot.
+
+## Project Structure
 
 ```
-project/
-├── src/           # Source code
-├── tests/         # Test files
-├── docs/          # Documentation
-├── config/        # Configuration files
-└── scripts/       # Utility scripts
+.
+├── app/                      # App Router — routes, layouts, route handlers
+│   ├── (auth)/               # Sign-in / sign-up route group
+│   ├── api/auth/[...all]/    # Better Auth catch-all handler
+│   ├── layout.tsx            # Root layout (fonts, providers, Toaster)
+│   └── page.tsx              # Landing page
+├── components/ui/            # shadcn/ui components
+├── lib/
+│   ├── db/
+│   │   ├── index.ts          # Pooled postgres client
+│   │   ├── schema.ts         # Drizzle schema
+│   │   └── seed.ts           # Seed script
+│   ├── auth.ts               # Better Auth server instance
+│   ├── auth-client.ts        # Better Auth browser client
+│   ├── email.ts              # Resend client
+│   └── env.ts                # Zod-validated environment
+├── drizzle/                  # Generated migrations
+├── public/                   # Static assets
+├── Dockerfile
+├── compose.yaml
+├── drizzle.config.ts
+├── next.config.ts            # output: "standalone"
+└── package.json
 ```
 
----
+## Branch Strategy
 
-## 📊 Features
+> **Template note:** This is the default strategy shipped with the template. Replace it with whatever model fits your team (Gitflow, GitHub Flow, environment branches, etc.) — update branch names, CI triggers, and protection rules to match.
 
-- ✅ Feature 1: Brief description
-- ✅ Feature 2: Brief description
-- ✅ Feature 3: Brief description
-- 🚧 Feature 4: Coming soon
-- 📋 Feature 5: Planned
+This template uses **scaled trunk-based development**:
 
----
+- `dev` is the trunk — always stable and deployable
+- Short-lived feature/bugfix branches merge into `dev` via pull request
+- Releases are cut from `dev` as annotated tags (`v1.2.0`) — no separate release branch
+
+```
+dev  ← trunk
+├── feature/*
+├── bugfix/*
+├── improvement/*
+├── hotfix/*
+└── rfc/*
+```
 
 ## Contributing
 
-Contributions welcome! Here's how:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
-
----
+Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## License
 
-MIT License - Use freely, commercially or personally. See [LICENSE](LICENSE) for details.
+This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
-## Acknowledgments
+## Boilerplate Architecture
 
-- Thanks to contributors and community members
-- Inspired by [related project](https://github.com/example)
-- Built with [key technology](https://example.com)
+- **Application**: Next.js 16 App Router with React Server Components and Server Actions; Turbopack for dev and build
+- **Data**: Drizzle ORM against PostgreSQL — typed schema, versioned migrations, and a pooled `postgres` client
+- **Auth**: Better Auth sessions behind a single catch-all route handler, enforced in middleware
+- **Validation**: Zod schemas validated at every trust boundary (forms, Server Actions, route handlers)
+- **UI**: Tailwind CSS v4 (CSS-first config) with shadcn/ui on Radix, Lucide icons, and Sonner toasts
+- **Email**: a Resend client for transactional mail
+- **Containers**: multi-stage Dockerfile with the standalone Next.js output and a `drizzle-kit migrate` step on boot
+- **Deployment**: vendor neutral — any container host works, Vercel is optional
+- **Quality Tools**: ESLint, Oxlint, Stylelint, Oxfmt, Vitest, Husky hooks, and conventional commits
 
----
-
-## 📚 Resources
-
-- [Documentation](https://docs.example.com)
-- [API Reference](https://api.example.com)
-- [Examples](./examples)
-- [Changelog](CHANGELOG.md)
-
----
-
-## Community
-
-- **GitHub Issues**: [Report bugs or request features](https://github.com/user/repo/issues)
-- **Discussions**: [Ask questions and share ideas](https://github.com/user/repo/discussions)
-- **Discord/Slack**: [Join the community](https://discord.gg/example)
-
----
-
-<div align="center">
-
-**Ready to get started? 🚀**
-
-[⭐ Star this repo](https://github.com/user/repo) • [🍴 Fork it](https://github.com/user/repo/fork) • [🐛 Report an issue](https://github.com/user/repo/issues)
-
-Made with ❤️ by [Your Name/Team]
-
-</div>
+> See [AGENTS.md](AGENTS.md) for repository structure and agent guidelines.
