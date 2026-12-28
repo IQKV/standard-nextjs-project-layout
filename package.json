@@ -2,7 +2,7 @@
   "name": "@iqkv/standard-nextjs-project-layout",
   "version": "0.0.0",
   "description": "Next.js 16 full-stack starter with App Router, Drizzle ORM, Better Auth, Tailwind CSS v4, shadcn/ui and Docker",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "scripts": {
     "build": "next build",
     "db:generate": "drizzle-kit generate",
