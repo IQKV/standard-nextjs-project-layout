@@ -4,6 +4,19 @@ Agent instructions for this repository. Read this before making any changes.
 Project-specific guides take precedence over these defaults; update instructions
 at their source rather than adding competing rules here.
 
+## Next.js
+
+Before any Next.js work, find and read the relevant doc in `node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth.
+
+The doc tree:
+
+- `app/` — App Router (routing, layouts, Server/Client Components, caching, data fetching)
+- `pages/` — Pages Router
+- `architecture/` — internals (rendering pipeline, Turbopack, React integration)
+- `messages/` — error and warning reference
+
+Start with `app/index.md` to orient, then navigate to the specific guide or API reference before writing any code.
+
 ## Working agreement
 
 - Follow through on actionable requests within their authorized scope. A plan is a checkpoint, not completion.
