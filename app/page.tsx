@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         <Button asChild variant="outline">
           <Link href="/dashboard">Dashboard</Link>
         </Button>
+        <ThemeToggle />
       </div>
     </main>
   );
